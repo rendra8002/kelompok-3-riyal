@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AutoLogout;
+use App\Http\Middleware\EnsureActive;
 use Illuminate\Foundation\Application;
 use App\Http\Middleware\CheckUserActive;
 use Illuminate\Session\Middleware\StartSession;
@@ -20,6 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // alias middleware custom
         $middleware->alias([
             'active' => CheckUserActive::class,
+        ]);
+
+        $middleware->web(append: [
+            EnsureActive::class,
         ]);
 
         $middleware->group('adminpanel', [

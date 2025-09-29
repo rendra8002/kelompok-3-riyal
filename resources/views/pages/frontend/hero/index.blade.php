@@ -6,8 +6,7 @@
             <div class="row">
                 <div class="owl-carousel owl-theme">
                     @forelse ($heroes as $hero)
-                        <div class="item"
-                            style="background-image: url('{{ $hero->photo ? asset('storage/' . $hero->photo) : asset('assets/default.jpg') }}');">
+                        <div class="item" style="background-image: url('{{ $hero->photo }}');">
                             <div class="caption">
                                 <div class="col-md-offset-1 col-md-10">
                                     <h3>{{ $hero->subtitle }}</h3>
@@ -20,11 +19,11 @@
                         </div>
                     @empty
                         <div class="item"
-                            style="background-image: url('{{ asset('assets/default.jpg') }}'); min-height:400px;">
+                            style="background-image: url('{{ asset('assets/images/slider1.jpg') }}'); min-height:400px;">
                             <div class="caption">
                                 <div class="col-md-offset-1 col-md-10 text-center">
-                                    <h3>subtitle kosong</h3>
-                                    <h1>title kososng</h1>
+                                    <h3>Let's make your life happier</h3>
+                                    <h1>Healthy Living</h1>
                                     <a href="#about" class="section-btn btn btn-default smoothScroll">
                                         Learn More
                                     </a>
@@ -39,26 +38,26 @@
 
     <!-- ABOUT -->
     <section id="about"
-        style="background: url('{{ $about && $about->photo ? asset('storage/' . $about->photo) : asset('assets/images/default-bg.jpg') }}') no-repeat top center;
+        style="background: url('{{ $about && $about->photo ? asset('storage/' . $about->photo) : asset('assets/images/about-bg.jpg') }}') no-repeat top center;
         background-size: cover; padding-top:150px; padding-bottom:150px;">
         <br>
         <div class="container">
             <div class="row">
-                @if ($about)
-                    <div class="col-md-6 col-sm-6">
-                        <h2 class="wow fadeInUp" data-wow-delay="0.6s">
-                            Welcome to Your <i class="fa fa-h-square"></i>ealth Center
-                        </h2>
+                <div class="col-md-6 col-sm-6">
+                    <h2 class="wow fadeInUp" data-wow-delay="0.6s">
+                        Welcome to Your <i class="fa fa-h-square"></i>ealth Center
+                    </h2>
+                    @if ($about)
                         <div class="about-info">
                             <div class="wow fadeInUp" data-wow-delay="0.8s">
                                 <p>{{ $about->description }}</p>
                             </div>
                         </div>
-                    </div>
-                @else
-                    <div class="col-md-6 col-sm-6">
-                        <p class="text-white">Belum ada data about.</p>
-                    </div>
+                </div>
+            @else
+                <div class="col-md-6 col-sm-6">
+                    <p class="text-white">Belum ada data about.</p>
+                </div>
                 @endif
             </div>
         </div>
@@ -91,8 +90,20 @@
                         </div>
                     </div>
                 @empty
-                    <div class="col-md-12 text-center">
+                    {{-- <div class="col-lg-12 text-center">
                         <p>Belum ada data dokter.</p>
+                    </div> --}}
+
+                    <div class="col-md-4 col-sm-6">
+                        <div class="team-thumb wow fadeInUp" data-wow-delay="0.{{ $loop->iteration * 2 }}s">
+                            <img src="{{ $team->photo ? asset('storage/' . $team->photo) : asset('assets/images/default-bg.jpg') }}"
+                                class="img-responsive" alt="{{ $team->name }}">
+
+                            <div class="team-info">
+                                <h3>{{ $team->name }}</h3>
+                                <p>{{ $team->speciality }}</p>
+                            </div>
+                        </div>
                     </div>
                 @endforelse
 

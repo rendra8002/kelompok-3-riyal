@@ -32,10 +32,10 @@ Route::post('/login', [LoginController::class, 'authenticate']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 
-Route::middleware(['auth', 'adminpanel'])
+Route::middleware(['auth', \App\Http\Middleware\EnsureActive::class])
     ->prefix('adminpanel')
     ->group(function () {
-
+        
         //crud hero
         Route::post('/hero/{id}/toggle-status', [HeroBackendController::class, 'toggleStatus'])->name('hero.toggle-status');
         Route::get('/hero', [HeroBackendController::class, 'index'])->name('hero.index');

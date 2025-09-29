@@ -4,35 +4,44 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User; // tambahkan ini
 
 class LoginController
 {
     public function index()
     {
         return view('login.index', [
-
             'title' => 'Login',
             'active' => 'login'
-
         ]);
     }
 
     public function authenticate(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email:dns',
+            'email'    => 'required|email:dns',
             'password' => 'required',
-
-            // dd('berhasil login!')
         ]);
 
+        // Cari user berdasarkan email
+        $user = User::where('email', $credentials['email'])->first();
+
+        if (!$user) {
+            return back()->with('loginError', 'Email tidak ditemukan.');
+        }
+
+        // Cek status user
+        if ($user->status !== 'active') {
+            return back()->with('loginError', 'Akun Anda belum aktif. Hubungi administrator.');
+        }
+
+        // Kalau status aktif -> coba login
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-
             return redirect()->intended('adminpanel/hero');
         }
 
-        return back()->with('loginError', 'login gagal deks');
+        return back()->with('loginError', 'Login gagal, periksa email & password.');
     }
 
     public function logout(Request $request)
