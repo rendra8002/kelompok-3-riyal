@@ -28,9 +28,55 @@ http://www.tooplate.com/view/2098-health
     <link rel="stylesheet" href="{{ asset('assets/css/tooplate-style.css') }}">
 
     <style>
-        .rounded-circle{
+        .rounded-circle {
             border-radius: 50px
-        };
+        }
+
+        /* auto fill */
+        .img-fill {
+            object-fit: cover;
+            /* gambar penuh tanpa distorsi */
+            object-position: center;
+            /* posisi tengah */
+        }
+
+        /* scroll buat testimonial */
+        .scroll-row {
+            display: flex;
+            flex-wrap: nowrap;
+            /* ⛔ cegah turun ke baris bawah */
+            overflow-x: auto;
+            gap: 16px;
+            padding-bottom: 10px;
+        }
+
+        .scroll-row::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .scroll-row::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+
+        /* row */
+        .news-info p {
+            white-space: nowrap;
+            /* jangan pindah baris */
+            overflow: hidden;
+            /* sembunyikan teks lebih */
+            text-overflow: ellipsis;
+            /* kasih "..." di akhir */
+        }
+
+
+        .service-info p {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            /* maksimal 4 baris */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
     </style>
 </head>
 

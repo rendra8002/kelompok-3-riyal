@@ -29,7 +29,7 @@ class HeroController extends Controller
         $testimonials = testimonials::where('status', 'active')->get();
         $services = services::where('status', 'active')->get();
         $sejarah = Sejarah::where('status', 'active')->first();
-        $partners = partner::where('status', 'active')->get();
+        $partners = partner::where('status', 'active')->limit(3)->get();
         $mediasocials = mediasocial::where('status', 'active')->get();
 
 

@@ -35,7 +35,7 @@
                                                     @if ($tenagakerja->photo)
                                                         <img src="{{ asset('storage/' . $tenagakerja->photo) }}"
                                                             alt="photo" class="rounded-circle mr-2" width="150"
-                                                            height="150">>
+                                                            height="150">
                                                     @else
                                                         <span class="text-muted">No Image</span>
                                                     @endif

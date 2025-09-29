@@ -34,7 +34,7 @@
                                                 <td>
                                                     @if ($hero->photo)
                                                         <img src="{{ asset('storage/' . $hero->photo) }}" alt="photo"
-                                                            class="rounded-circle mr-2" width="150" height="150">>
+                                                            class="rounded-circle mr-2" width="150" height="150">
                                                     @else
                                                         <span>null</span>
                                                     @endif
