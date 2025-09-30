@@ -18,7 +18,8 @@
                                             <th style="width: 10px">#</th>
                                             <th>First Name</th>
                                             <th>Last Name</th>
-                                            <th>Email</th>
+                                            <th>Subject</th>
+                                            <th>Description</th>
                                             <th style="width: 200px">Option</th>
                                         </tr>
                                     </thead>
@@ -28,18 +29,9 @@
                                                 <td>{{ $key + 1 }}.</td>
                                                 <td>{{ $appointment->first_name }}</td>
                                                 <td>{{ $appointment->last_name }}</td>
-                                                <td>{{ $appointment->email }}</td>
+                                                <td>{{ $appointment->subject }}</td>
+                                                <td>{{ $appointment->description }}</td>
                                                 <td class="action">
-                                                    <form id="delete-form-{{ $appointment->id }}"
-                                                        action="{{ route('appointment.delete', $appointment->id) }}"
-                                                        method="POST" style="display:inline">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="button" class="btn btn-danger btn-sm"
-                                                            onclick="showDeleteModal('{{ $appointment->id }}')">
-                                                            Hapus
-                                                        </button>
-                                                    </form>
                                                     <a href="{{ route('appointment.show', $appointment->id) }}"
                                                         class="btn btn-warning btn-sm ml-2">
                                                         Show

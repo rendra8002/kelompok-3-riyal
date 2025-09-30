@@ -32,7 +32,7 @@
                                                 <td>
                                                     @if ($partner->photo)
                                                         <img src="{{ asset('storage/' . $partner->photo) }}" alt="photo"
-                                                            class="rounded-circle mr-2" width="150" height="150">
+                                                            class="img-fill" width="150" height="150">
                                                     @else
                                                         <span class="text-muted text-center">No Image</span>
                                                     @endif

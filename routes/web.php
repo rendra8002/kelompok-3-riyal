@@ -115,7 +115,7 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureActive::class])
         Route::post('/sejarah/store', [SejarahBackendController::class, 'store'])->name('sejarah.store');
         Route::delete('/sejarah/delete/{id}', [SejarahBackendController::class, 'destroy'])->name('sejarah.delete');
         Route::get('/sejarah/{id}/edit', [SejarahBackendController::class, 'edit'])->name('sejarah.edit');
-        Route::post('/sejarah/{id}/toggle-status', [SejarahBackendController::class, 'toggleStatus'])->name('sejarah.toggle-status');
+        Route::put('/sejarah/update/{id}', [SejarahBackendController::class, 'update'])->name('sejarah.update');
 
         //user
         Route::post('/user/{id}/toggle-status', [UserBackendController::class, 'toggleStatus'])->name('user.toggle-status');

@@ -34,7 +34,7 @@
                                                 <td>
                                                     @if ($user->photo)
                                                         <img src="{{ asset('storage/' . $user->photo) }}" alt="photo"
-                                                            class="rounded-circle mr-2" width="150" height="150">
+                                                            class="img-fill" width="150" height="150">
                                                     @else
                                                         <span>null</span>
                                                     @endif
@@ -42,8 +42,10 @@
                                                 <td data-label="title">{{ $user->username }}</td>
                                                 <td data-label="header">{{ $user->email }}</td>
                                                 <td class="action">
-                                                    @if ($user->email === 'adminraja.gmail.com')
-                                                        <span class="badge bg-primary">Superadmin</span>
+                                                    @if ($user->role === 'superadmin')
+                                                        <div class="d-flex justify-content-center mt-2">
+                                                            <span class="badge bg-primary">Superadmin</span>
+                                                        </div>
                                                     @else
                                                         <div class="d-flex justify-content-center mt-2">
                                                             <form action="{{ route('user.delete', $user->id) }}"
@@ -70,6 +72,7 @@
                                                         </div>
                                                     @endif
                                                 </td>
+
                                             </tr>
 
                                         @empty

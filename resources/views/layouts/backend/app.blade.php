@@ -68,8 +68,6 @@
 
 
     <style>
-        
-
         /* Sidebar tetap nempel */
         .main-sidebar {
             position: fixed !important;
@@ -117,6 +115,14 @@
             /* Membuat footer memenuhi lebar layar */
             z-index: 1030;
             /* Menjaga footer di atas elemen lain, seperti sidebar */
+        }
+
+        /* auto fill */
+        .img-fill {
+            object-fit: cover;
+            /* gambar penuh tanpa distorsi */
+            object-position: center;
+            /* posisi tengah */
         }
     </style>
 </head>

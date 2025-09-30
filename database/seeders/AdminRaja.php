@@ -30,6 +30,7 @@ class AdminRaja extends Seeder
                 'photo'    => $destination, // simpan path relatif
                 'password' => Hash::make('supersecret'),
                 'status'   => 'active',
+                'role' => 'superadmin'
             ]
         );
     }

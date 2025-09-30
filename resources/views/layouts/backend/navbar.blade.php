@@ -6,7 +6,7 @@
             <div class="d-flex align-items-center">
                 <!-- Foto Profil -->
                 <img src="{{ asset('storage/' . (Auth::user()->photo ?? 'profile/default.png')) }}" alt="Profile Photo"
-                    class="rounded-circle mr-2" width="50" height="50">
+                    class="rounded-circle mr-2 img-fill" width="50" height="50">
 
                 <!-- Nama User -->
                 <span class="mr-3">

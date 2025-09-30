@@ -18,6 +18,7 @@
                 $table->string('email')->unique();
                 $table->string('password');
                 $table->enum('status', ['active', 'inactive'])->default('inactive');
+                $table->enum('role', ['admin', 'superadmin'])->default('admin'); // Tambahan
                 $table->timestamps();
             });
         }

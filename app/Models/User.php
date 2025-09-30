@@ -16,4 +16,19 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    protected static function booted()
+    {
+        static::deleting(function ($user) {
+            if ($user->role === 'superadmin') {
+                throw new \Exception("Superadmin tidak bisa dihapus");
+            }
+        });
+
+        static::updating(function ($user) {
+            if ($user->role === 'superadmin') {
+                $user->status = 'active'; // Pastikan selalu aktif
+            }
+        });
+    }
 }

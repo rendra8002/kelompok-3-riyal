@@ -9,7 +9,9 @@ use Illuminate\Support\Facades\Storage;
 
 class UserBackendController extends Controller
 {
-
+    /**
+     * Toggle user status.
+     */
     public function toggleStatus(Request $request, $id)
     {
         $user = User::find($id);
@@ -18,8 +20,8 @@ class UserBackendController extends Controller
             return response()->json(['success' => false, 'message' => 'User tidak ditemukan']);
         }
 
-        if ($user->email === 'adminraja@gmail.com') {
-            return response()->json(['success' => false, 'message' => 'Superadmin tidak bisa diubah']);
+        if ($user->role === 'superadmin') {
+            return response()->json(['success' => false, 'message' => 'Status superadmin tidak bisa diubah']);
         }
 
         $user->status = $request->status;
@@ -28,10 +30,8 @@ class UserBackendController extends Controller
         return response()->json(['success' => true]);
     }
 
-
-
     /**
-     * Display a listing of the resource.
+     * Display list of users.
      */
     public function index()
     {
@@ -40,7 +40,7 @@ class UserBackendController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show create user form.
      */
     public function create()
     {
@@ -48,17 +48,14 @@ class UserBackendController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store new user.
      */
     public function store(Request $request)
     {
-
-        // dd($request->all());
-        // Validasi input sederhana
         $validatedData = $request->validate([
-            'username' => 'required',
-            'email' => 'required',
-            'password' => 'required',
+            'username' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6',
             'photo' => 'nullable|image',
         ]);
 
@@ -70,64 +67,56 @@ class UserBackendController extends Controller
 
         User::create($validatedData);
 
-        return redirect()->route('user.index');
+        return redirect()->route('user.index')->with('success', 'User berhasil ditambahkan.');
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
+     * Show edit form.
      */
     public function edit(string $id)
     {
         $datauser = User::find($id);
 
-        if ($datauser != null) {
-            session(['last_edited_hero_id' => $id]);
-            return view('pages.backend.user.edit', compact('datauser'));
+        if (!$datauser) {
+            return redirect()->route('user.index')->with('error', 'User tidak ditemukan.');
         }
 
-        $lastId = session('last_edited_hero_id');
-
-        if ($lastId && User::find($lastId)) {
-            return redirect()->route('user.edit', $lastId);
-        }
-
-        return redirect()->route('user.index');
+        session(['last_edited_user_id' => $id]);
+        return view('pages.backend.user.edit', compact('datauser'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update existing user.
      */
     public function update(Request $request, string $id)
     {
+        // dd($request->all());
+
         $datauser = User::find($id);
 
-        if ($datauser == null) {
-            return redirect()->route('user.index')->with('error', 'Hero tidak ditemukan.');
+        if (!$datauser) {
+            return redirect()->route('user.index')->with('error', 'User tidak ditemukan.');
+        }
+
+        if ($datauser->role === 'superadmin') {
+            return redirect()->route('user.index')->with('error', 'Superadmin tidak bisa diubah.');
         }
 
         $request->validate([
-            'title' => 'sometimes|required',
-            'subtitle' => 'sometimes|required',
-            'button_text' => 'sometimes|required',
-            'button_link' => 'sometimes|required',
+            'username' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . $id,
+            'password' => 'nullable|string|min:6',
             'photo' => 'nullable|image',
         ]);
 
-        $datauser->title = $request->title;
-        $datauser->subtitle = $request->subtitle;
-        $datauser->button_text = $request->button_text;
-        $datauser->button_link = $request->button_link;
+        $datauser->username = $request->username;
+        $datauser->email = $request->email;
+
+        if ($request->filled('password')) {
+            $datauser->password = bcrypt($request->password);
+        }
 
         if ($request->hasFile('photo')) {
-            // Hapus foto lama
             if ($datauser->photo && Storage::disk('public')->exists($datauser->photo)) {
                 Storage::disk('public')->delete($datauser->photo);
             }
@@ -136,27 +125,30 @@ class UserBackendController extends Controller
 
         $datauser->save();
 
-        return redirect()->route('user.index')->with('success', 'Hero berhasil diperbarui.');
+        return redirect()->route('user.index')->with('success', 'User berhasil diperbarui.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete user.
      */
     public function destroy($id)
     {
         $datauser = User::find($id);
 
-        if ($datauser != null) {
-            // Cek apakah ada file photo yang tersimpan
-            if ($datauser->photo && Storage::disk('public')->exists($datauser->photo)) {
-                Storage::disk('public')->delete($datauser->photo);
-            }
-
-            $datauser->delete();
-
-            return redirect()->route('user.index')->with('success', 'Hero berhasil dihapus.');
+        if (!$datauser) {
+            return redirect()->route('user.index')->with('error', 'User tidak ditemukan.');
         }
 
-        return redirect()->route('user.index')->with('error', 'Hero tidak ditemukan.');
+        if ($datauser->role === 'superadmin') {
+            return redirect()->route('user.index')->with('error', 'Superadmin tidak bisa dihapus.');
+        }
+
+        if ($datauser->photo && Storage::disk('public')->exists($datauser->photo)) {
+            Storage::disk('public')->delete($datauser->photo);
+        }
+
+        $datauser->delete();
+
+        return redirect()->route('user.index')->with('success', 'User berhasil dihapus.');
     }
 }
